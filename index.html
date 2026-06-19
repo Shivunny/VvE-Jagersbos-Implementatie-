@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Implementatieplan Verduurzaming VvE Jagersbos — Zoetermeer</title>
+<meta name="description" content="Een toekomstbestendig en betaalbaar verduurzamingsplan voor de 135 appartementen van VvE Jagersbos in Zoetermeer. Van energielabel C naar A+." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+        colors: {
+          brand: {
+            50:'#eef6f6',100:'#d4e9e9',200:'#a9d3d3',300:'#74b5b6',400:'#479495',
+            500:'#2d7a7b',600:'#1f6364',700:'#1a5152',800:'#163f40',900:'#0f2f30'
+          }
+        },
+        boxShadow: {
+          card: '0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.10)',
+          lift: '0 14px 40px -16px rgba(15,47,48,.45)'
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-feature-settings: "cv02","cv03","cv04","cv11"; }
+  .nav-link.active { color:#1a5152; }
+  .nav-link.active::after { transform: scaleX(1); }
+  .nav-link::after { content:''; display:block; height:2px; background:#2d7a7b; transform:scaleX(0); transition:transform .2s ease; transform-origin:left; }
+  .acc-panel { display:grid; grid-template-rows:0fr; transition:grid-template-rows .3s ease; }
+  .acc-panel.open { grid-template-rows:1fr; }
+  .acc-panel > div { overflow:hidden; }
+  .fade-in { opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease; }
+  .fade-in.show { opacity:1; transform:none; }
+  ::selection { background:#a9d3d3; }
+  .tl-line { background:linear-gradient(to bottom,#a9d3d3,#2d7a7b,#163f40); }
+  [data-scenario-panel]{display:none;}
+  [data-scenario-panel].active{display:block;}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- ============================= HEADER / NAV ============================= -->
+<header id="top" class="fixed top-0 inset-x-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/70">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <span class="grid place-items-center h-9 w-9 rounded-xl bg-brand-600 text-white shadow-lift">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <span class="leading-tight">
+          <span class="block text-[15px] font-extrabold text-slate-900 tracking-tight">VvE Jagersbos</span>
+          <span class="block text-[11px] font-medium text-brand-700 -mt-0.5">Implementatieplan verduurzaming</span>
+        </span>
+      </a>
+
+      <div class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#home"        class="nav-link" data-nav>Home</a>
+        <a href="#situatie"    class="nav-link" data-nav>Huidige situatie</a>
+        <a href="#wetgeving"   class="nav-link" data-nav>Wetgeving</a>
+        <a href="#maatregelen" class="nav-link" data-nav>Maatregelen</a>
+        <a href="#advies"      class="nav-link" data-nav>Het advies</a>
+        <a href="#financiering" class="nav-link" data-nav>Financiering</a>
+      </div>
+
+      <a href="#advies" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-brand-600 px-4 py-2 text-sm font-bold text-white shadow-lift hover:bg-brand-700 transition">
+        Bekijk het advies
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+
+      <button id="menuBtn" class="lg:hidden grid place-items-center h-10 w-10 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="lg:hidden hidden border-t border-slate-200 bg-white">
+    <div class="px-4 py-3 grid gap-1 text-sm font-semibold text-slate-700">
+      <a href="#home" class="rounded-lg px-3 py-2 hover:bg-slate-100" data-mclose>Home</a>
+      <a href="#situatie" class="rounded-lg px-3 py-2 hover:bg-slate-100" data-mclose>Huidige situatie</a>
+      <a href="#wetgeving" class="rounded-lg px-3 py-2 hover:bg-slate-100" data-mclose>Wettelijke verplichtingen</a>
+      <a href="#maatregelen" class="rounded-lg px-3 py-2 hover:bg-slate-100" data-mclose>De maatregelen</a>
+      <a href="#advies" class="rounded-lg px-3 py-2 hover:bg-slate-100" data-mclose>Scenario's & advies</a>
+      <a href="#financiering" class="rounded-lg px-3 py-2 hover:bg-slate-100" data-mclose>Financiering & vervolgstappen</a>
+    </div>
+  </div>
+</header>
+
+<main class="pt-16">
+
+<!-- ============================= 1. HOME / HERO ============================= -->
+<section id="home" class="relative overflow-hidden bg-gradient-to-b from-brand-900 via-brand-800 to-brand-700 text-white">
+  <div class="absolute inset-0 opacity-[0.07]" style="background-image:radial-gradient(circle at 1px 1px,#fff 1px,transparent 0);background-size:22px 22px;"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+    <div class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/20 px-3 py-1 text-xs font-semibold tracking-wide">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>
+          Jagersbos 3–137 · Meerzicht, Zoetermeer · Bouwjaar 1972
+        </span>
+        <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
+          Implementatieplan<br>Verduurzaming<br><span class="text-emerald-300">VvE Jagersbos</span>
+        </h1>
+        <p class="mt-5 text-lg sm:text-xl text-brand-100 font-medium max-w-xl">
+          Van energielabel C naar A+ — een toekomstbestendig en betaalbaar plan voor 135 appartementen.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#advies" class="inline-flex items-center gap-2 rounded-full bg-emerald-400 px-6 py-3 text-base font-bold text-brand-900 shadow-lift hover:bg-emerald-300 transition">
+            Bekijk het advies
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#situatie" class="inline-flex items-center gap-2 rounded-full bg-white/10 ring-1 ring-white/25 px-6 py-3 text-base font-semibold text-white hover:bg-white/15 transition">
+            Waarom nu?
+          </a>
+        </div>
+        <p class="mt-6 max-w-xl text-sm leading-relaxed text-brand-100/90">
+          VvE Jagersbos is een flatgebouw uit 1972 met 135 appartementen. Het complex heeft
+          achterstallig onderhoud én staat voor een verduurzamingsopgave. Het dak, de kozijnen en de
+          installaties zijn aan vervanging toe. Juist die natuurlijke onderhoudsmomenten bieden de kans
+          om verduurzaming en onderhoud slim te combineren — één keer de steiger, één keer de overlast,
+          en maximale subsidie. De kans om beide aan te pakken is nú.
+        </p>
+      </div>
+
+      <!-- Fact cards -->
+      <div class="lg:col-span-5">
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur p-5">
+            <svg class="h-7 w-7 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/></svg>
+            <div class="mt-3 text-3xl font-black">135</div>
+            <div class="text-sm text-brand-100">appartementen</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur p-5">
+            <svg class="h-7 w-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h16M4 14a8 8 0 0 1 16 0M12 14V4"/></svg>
+            <div class="mt-3 text-3xl font-black">Label C</div>
+            <div class="text-sm text-brand-100">huidige energieklasse</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur p-5">
+            <svg class="h-7 w-7 text-rose-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.6-1.6A4 4 0 0 0 6 19Z"/></svg>
+            <div class="mt-3 text-2xl font-black">526.766</div>
+            <div class="text-sm text-brand-100">kg CO₂ uitstoot / jaar</div>
+          </div>
+          <div class="rounded-2xl bg-white/10 ring-1 ring-white/15 backdrop-blur p-5">
+            <svg class="h-7 w-7 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg>
+            <div class="mt-3 text-3xl font-black">2040</div>
+            <div class="text-sm text-brand-100">deadline aardgasvrij</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Urgency timeline -->
+    <div class="mt-14 rounded-2xl bg-white/[0.07] ring-1 ring-white/15 backdrop-blur p-6">
+      <div class="flex items-center gap-2 text-sm font-semibold text-brand-100">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/></svg>
+        De drie kritieke momenten
+      </div>
+      <div class="mt-5 grid sm:grid-cols-3 gap-4 relative">
+        <div class="rounded-xl bg-white/10 p-4 ring-1 ring-white/10">
+          <div class="text-2xl font-black text-emerald-300">2027</div>
+          <div class="text-sm font-semibold text-white mt-0.5">Start uitvoering</div>
+          <p class="text-xs text-brand-100 mt-1">Dakrenovatie en kozijnvervanging staan gepland — hét moment om verduurzaming mee te koppelen.</p>
+        </div>
+        <div class="rounded-xl bg-amber-400/15 p-4 ring-1 ring-amber-300/30">
+          <div class="text-2xl font-black text-amber-300">2030</div>
+          <div class="text-sm font-semibold text-white mt-0.5">Label-deadline gemeente</div>
+          <p class="text-xs text-brand-100 mt-1">Labels E, F en G moeten in Meerzicht zijn weggewerkt.</p>
+        </div>
+        <div class="rounded-xl bg-rose-400/15 p-4 ring-1 ring-rose-300/30">
+          <div class="text-2xl font-black text-rose-300">2040</div>
+          <div class="text-sm font-semibold text-white mt-0.5">Aardgasvrij</div>
+          <p class="text-xs text-brand-100 mt-1">De gemeente stopt met aardgaslevering in de wijk Meerzicht.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- section strip -->
+    <div class="mt-8 flex flex-wrap gap-2 text-xs font-semibold">
+      <a href="#situatie" class="rounded-full bg-white/10 ring-1 ring-white/15 px-3 py-1.5 hover:bg-white/15">1 · Huidige situatie</a>
+      <a href="#wetgeving" class="rounded-full bg-white/10 ring-1 ring-white/15 px-3 py-1.5 hover:bg-white/15">2 · Wettelijke verplichtingen</a>
+      <a href="#maatregelen" class="rounded-full bg-white/10 ring-1 ring-white/15 px-3 py-1.5 hover:bg-white/15">3 · De maatregelen</a>
+      <a href="#advies" class="rounded-full bg-white/10 ring-1 ring-white/15 px-3 py-1.5 hover:bg-white/15">4 · Scenario's & advies</a>
+      <a href="#financiering" class="rounded-full bg-white/10 ring-1 ring-white/15 px-3 py-1.5 hover:bg-white/15">5 · Financiering & vervolgstappen</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 2. HUIDIGE SITUATIE ============================= -->
+<section id="situatie" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl fade-in">
+      <span class="text-sm font-bold uppercase tracking-wider text-brand-600">De huidige situatie</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-slate-900">Een gebouw dat onderhoud én verduurzaming vraagt</h2>
+      <p class="mt-4 text-lg text-slate-600">
+        Na ruim vijftig jaar vraagt het complex op meerdere fronten aandacht. De bouwkundige opname en de
+        energetische analyse laten een helder beeld zien: de schil lekt warmte, de installaties zijn
+        verouderd en bewoners ervaren comfortklachten. Niets doen kost op termijn het meest.
+      </p>
+    </div>
+
+    <!-- 2A bouwkundige staat -->
+    <div class="mt-12 fade-in">
+      <h3 class="flex items-center gap-2 text-xl font-extrabold text-slate-900">
+        <span class="grid place-items-center h-8 w-8 rounded-lg bg-brand-100 text-brand-700"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M6 21V9l6-4 6 4v12"/></svg></span>
+        Bouwkundige staat
+      </h3>
+      <div class="mt-5 grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <!-- cards -->
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-brand-600">Kozijnen</div>
+          <p class="mt-1 text-sm text-slate-700">Houten kozijnen met houtrot en scheurtjes.</p>
+          <p class="mt-2 text-xs font-semibold text-rose-600">Warmteverlies & achterstallig onderhoud</p>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-brand-600">Beglazing & panelen</div>
+          <p class="mt-1 text-sm text-slate-700">Grotendeels dubbelglas; panelen rond deuren zijn enkelglas (U = 5,8 W/m²K).</p>
+          <p class="mt-2 text-xs font-semibold text-rose-600">Zeer hoog warmteverlies</p>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-brand-600">Dak</div>
+          <p class="mt-1 text-sm text-slate-700">Bitumen plat dak, slijtage en plasvorming, Rc = 0,8 m²K/W.</p>
+          <p class="mt-2 text-xs font-semibold text-rose-600">Slecht geïsoleerd, onderhoud nodig (2027)</p>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-brand-600">Gevelisolatie</div>
+          <p class="mt-1 text-sm text-slate-700">Slechts 4 cm isolatie, Rc = 0,8 m²K/W.</p>
+          <p class="mt-2 text-xs font-semibold text-rose-600">Hoog warmteverlies</p>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-brand-600">Vloer (boven bergingen)</div>
+          <p class="mt-1 text-sm text-slate-700">Volledig ongeïsoleerd, Rc = 0,15 m²K/W.</p>
+          <p class="mt-2 text-xs font-semibold text-rose-600">Koude voeten, tocht</p>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-brand-600">Verwarming</div>
+          <p class="mt-1 text-sm text-slate-700">Centrale cv-ketel op het dak; aansluitingen kaal (warmteverlies).</p>
+          <p class="mt-2 text-xs font-semibold text-rose-600">Inefficiënt en verouderd</p>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-brand-600">Warm water</div>
+          <p class="mt-1 text-sm text-slate-700">Individuele elektrische boilers per woning.</p>
+          <p class="mt-2 text-xs font-semibold text-rose-600">Zeer hoog privé-stroomverbruik</p>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-bold uppercase tracking-wide text-brand-600">Ventilatie</div>
+          <p class="mt-1 text-sm text-slate-700">Toevoer via valramen.</p>
+          <p class="mt-2 text-xs font-semibold text-rose-600">Tocht, geen gecontroleerde ventilatie</p>
+        </div>
+      </div>
+      <div class="mt-5 rounded-2xl bg-brand-50 ring-1 ring-brand-100 p-5 text-sm text-brand-900">
+        <span class="font-bold">Waarneming tijdens de opname:</span> het plafond boven de begane grond is volledig
+        ongeïsoleerd. Dit verklaart direct de klachten over koude voeten bij bewoners op de begane grond —
+        een comfortprobleem dat met vloerisolatie in één keer is op te lossen.
+      </div>
+    </div>
+
+    <!-- 2B energetische staat -->
+    <div class="mt-14 fade-in">
+      <h3 class="flex items-center gap-2 text-xl font-extrabold text-slate-900">
+        <span class="grid place-items-center h-8 w-8 rounded-lg bg-brand-100 text-brand-700"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></span>
+        Energetische staat
+      </h3>
+      <div class="mt-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-slate-900 text-white p-5">
+          <div class="text-xs font-semibold text-slate-300">Huidig energielabel</div>
+          <div class="mt-2 inline-flex items-center justify-center h-12 w-12 rounded-xl bg-amber-400 text-slate-900 text-2xl font-black">C</div>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-semibold text-slate-500">Elektriciteit / jaar</div>
+          <div class="mt-2 text-2xl font-black text-slate-900">569.963 <span class="text-base font-bold text-slate-500">kWh</span></div>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-semibold text-slate-500">Gas / jaar</div>
+          <div class="mt-2 text-2xl font-black text-slate-900">88.124 <span class="text-base font-bold text-slate-500">m³</span></div>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200/70 p-5">
+          <div class="text-xs font-semibold text-slate-500">CO₂-uitstoot / jaar</div>
+          <div class="mt-2 text-2xl font-black text-rose-600">526.766 <span class="text-base font-bold text-slate-500">kg</span></div>
+        </div>
+      </div>
+      <p class="mt-4 text-sm text-slate-600 max-w-3xl">
+        Het hoge stroomverbruik is grotendeels toe te schrijven aan de individuele elektrische boilers in
+        de woningen. Het hoge gasverbruik komt voort uit de slecht geïsoleerde thermische schil: warmte
+        lekt weg via gevel, dak, vloer en de enkelglas-panelen.
+      </p>
+    </div>
+
+    <!-- 2C waarom niets doen geen optie is -->
+    <div class="mt-14 fade-in grid lg:grid-cols-3 gap-5">
+      <div class="lg:col-span-2 rounded-2xl bg-gradient-to-br from-rose-50 to-amber-50 ring-1 ring-rose-100 p-6 lg:p-8">
+        <h3 class="text-xl font-extrabold text-slate-900">Waarom niets doen geen optie is</h3>
+        <ul class="mt-4 space-y-3 text-sm text-slate-700">
+          <li class="flex gap-3"><span class="mt-0.5 text-rose-500">●</span><span>Het dak staat hoe dan ook gepland voor renovatie in <b>2027</b> (budget <b>€ 216.784</b>). Dat geld wordt sowieso uitgegeven.</span></li>
+          <li class="flex gap-3"><span class="mt-0.5 text-rose-500">●</span><span>Voert de VvE alleen onderhoud uit en verduurzaamt zij niet, dan loopt het MJOP <b>na 2043 een tekort op van meer dan € 5 miljoen</b>.</span></li>
+          <li class="flex gap-3"><span class="mt-0.5 text-emerald-600">●</span><span>Onderhoud en verduurzaming nú combineren is de slimste en goedkoopste weg: één keer steiger, één keer overlast en maximale subsidie-inzet.</span></li>
+        </ul>
+      </div>
+      <div class="rounded-2xl bg-brand-700 text-white p-6 lg:p-8 flex flex-col justify-center">
+        <div class="text-sm font-semibold text-brand-100">MJOP-tekort bij alleen onderhoud</div>
+        <div class="mt-1 text-4xl font-black">&gt; € 5 mln</div>
+        <p class="mt-2 text-sm text-brand-100">vanaf 2043 — zonder dat het gebouw één labelstap vooruitgaat of één comfortklacht wordt opgelost.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 3. WETTELIJKE VERPLICHTINGEN ============================= -->
+<section id="wetgeving" class="py-20 lg:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl fade-in">
+      <span class="text-sm font-bold uppercase tracking-wider text-brand-600">Wettelijke verplichtingen</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-slate-900">Twee deadlines waar de VvE niet omheen kan</h2>
+      <p class="mt-4 text-lg text-slate-600">
+        De overheid bedoelt deze verplichtingen niet als straf. Ze geven richting — en er liggen tegelijk
+        forse financiële regelingen klaar die de last sterk verlichten. Goed nieuws: met het advies in dit
+        plan voldoet VvE Jagersbos ruim vóór beide deadlines.
+      </p>
+    </div>
+
+    <div class="mt-10 grid lg:grid-cols-2 gap-5 fade-in">
+      <div class="rounded-2xl bg-amber-50 ring-1 ring-amber-200 p-6 lg:p-8">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center rounded-full bg-amber-400 text-amber-950 text-sm font-black px-3 py-1">2030</span>
+          <h3 class="text-lg font-extrabold text-slate-900">Labels E, F en G moeten verdwijnen</h3>
+        </div>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
+          <li class="flex gap-2"><span class="text-amber-600">▸</span>De gemeente Zoetermeer eist dat alle woningen in de wijk Meerzicht met label E, F of G vóór 2030 zijn opgewaardeerd.</li>
+          <li class="flex gap-2"><span class="text-amber-600">▸</span><span>Dit vloeit voort uit de Europese <b>EPBD IV-richtlijn</b>, die lidstaten verplicht het energieverbruik van de 43% slechtst presterende gebouwen fors te verlagen.</span></li>
+        </ul>
+      </div>
+      <div class="rounded-2xl bg-rose-50 ring-1 ring-rose-200 p-6 lg:p-8">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center rounded-full bg-rose-500 text-white text-sm font-black px-3 py-1">2040</span>
+          <h3 class="text-lg font-extrabold text-slate-900">De wijk gaat van het aardgas af</h3>
+        </div>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700">
+          <li class="flex gap-2"><span class="text-rose-500">▸</span>De gemeente Zoetermeer stopt in 2040 met de levering van aardgas in de wijk Meerzicht.</li>
+          <li class="flex gap-2"><span class="text-rose-500">▸</span><span>Dit is vastgelegd in de <b>Transitievisie Warmte</b>. De verwarming van het complex moet daarom op termijn over op een aardgasvrij alternatief.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-6 grid lg:grid-cols-3 gap-5 fade-in">
+      <div class="lg:col-span-2 rounded-2xl bg-brand-50 ring-1 ring-brand-100 p-6 lg:p-8">
+        <h3 class="text-lg font-extrabold text-slate-900">Een belangrijke kans: de VHF-regeling</h3>
+        <p class="mt-3 text-sm text-slate-700">
+          De gemeente Zoetermeer heeft VvE Jagersbos geselecteerd voor de <b>VHF-regeling</b>:
+          <b>75% subsidie</b> op de verduurzamingskosten, tot maximaal <b>€ 11.159 per appartement</b>.
+        </p>
+        <p class="mt-3 text-sm text-slate-700">
+          De harde voorwaarde: er moeten <b>minimaal drie maatregelen</b> worden uitgevoerd.
+        </p>
+      </div>
+      <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-card p-6 lg:p-8">
+        <h3 class="text-lg font-extrabold text-slate-900">Let op in de praktijk</h3>
+        <ul class="mt-3 space-y-2 text-sm text-slate-700">
+          <li class="flex gap-2"><span class="text-brand-600">▸</span><span>Bij gevel- en dakwerk is een <b>ecologisch onderzoek</b> (flora &amp; fauna) wettelijk verplicht. Plan dit ruim op tijd in.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 4. DE MAATREGELEN ============================= -->
+<section id="maatregelen" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl fade-in">
+      <span class="text-sm font-bold uppercase tracking-wider text-brand-600">De maatregelen</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-slate-900">Tien maatregelen, slim geprioriteerd</h2>
+      <p class="mt-4 text-lg text-slate-600">
+        Op basis van veldonderzoek, interviews met vier energieadviseurs en doorrekeningen zijn tien
+        maatregelen als technisch haalbaar beoordeeld voor dit complex. De volgorde van prioriteit volgt uit
+        drie criteria: energetische efficiëntie (CO₂-besparing), koppeling aan gepland onderhoud (MJOP) en
+        het oplossen van wooncomfortklachten — koude voeten, tocht, koudeval en slechte ventilatie.
+      </p>
+    </div>
+
+    <p class="mt-8 flex items-center gap-2 text-sm font-semibold text-brand-700 fade-in">
+      <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      Klik op een maatregel voor de volledige toelichting en cijfers.
+    </p>
+    <div id="measureList" class="mt-4 grid gap-3 fade-in"></div>
+
+    <div class="mt-8 rounded-2xl bg-brand-700 text-white p-6 lg:p-8 fade-in">
+      <h3 class="text-lg font-extrabold">Hoe de prioritering is opgebouwd</h3>
+      <p class="mt-3 text-sm text-brand-50 max-w-4xl">
+        De volgorde volgt een vaste logica: eerst de warmtevraag verlagen via de gebouwschil, dan pas de
+        installaties. Daarom gaan de <b>schilmaatregelen</b> voorop — de <b>kozijnen</b> (hoogste prioriteit door
+        de combinatie van onderhoud, comfortverbetering én de grootste CO₂-besparing van de schil), gevolgd door
+        <b>dak-, vloer- en gevelisolatie</b>, die samen voldoen aan de ZEP-eisen en de VHF-subsidie ontsluiten.
+        Pas daarna volgen de <b>installaties</b>: een warmtepomp of warmtenetaansluiting (voor de
+        aardgasvrij-deadline 2040, te koppelen aan de ketelvervanging in 2031), de warmtepompboiler en de
+        zonnepanelen — die presteren het best wanneer de schil al goed geïsoleerd is. Een CO₂-gestuurd
+        ventilatiesysteem is verplicht zodra het gebouw luchtdicht wordt gemaakt: het voorkomt vochtproblemen en
+        is voorwaarde voor de ZEP-bonus.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 5. SCENARIO-ANALYSE & ADVIES ============================= -->
+<section id="advies" class="py-20 lg:py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl fade-in">
+      <span class="text-sm font-bold uppercase tracking-wider text-brand-600">Scenario-analyse &amp; het advies</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-slate-900">Vier doorgerekende situaties — één duidelijke aanbeveling</h2>
+      <p class="mt-4 text-lg text-slate-600">
+        De analyse vergelijkt de nulsituatie (alleen onderhoud) met drie verduurzamingsscenario's. Bekijk ze
+        hieronder naast elkaar. <b>Scenario 3 — het Zeer Energiezuinig Pakket</b> komt als beste uit de
+        analyse en is daarom de aanbeveling.
+      </p>
+    </div>
+
+    <!-- financial disclaimer -->
+    <div class="mt-6 rounded-2xl bg-slate-100 ring-1 ring-slate-200 p-5 text-sm text-slate-700 fade-in">
+      <b>Zo lezen we de financiële cijfers:</b> kosten (de stijging van de VvE-bijdrage) en de indicatieve
+      energiebesparing staan altijd los van elkaar. We rekenen ze bewust níét tegen elkaar weg tot één
+      "nettowinst", omdat de werkelijke besparing per huishouden sterk verschilt.
+      <span class="italic">Elke besparing is een indicatieve, gemiddelde schatting; de werkelijke besparing hangt af van uw persoonlijke stookgedrag, het type appartement (begane grond, tussen- of bovenverdieping) en het seizoen.</span>
+    </div>
+
+    <!-- tabs -->
+    <div class="mt-8 fade-in">
+      <div role="tablist" class="flex flex-wrap gap-2">
+        <button data-tab="nul" class="scn-tab rounded-full px-4 py-2 text-sm font-bold ring-1 transition">Nulsituatie</button>
+        <button data-tab="s1" class="scn-tab rounded-full px-4 py-2 text-sm font-bold ring-1 transition">Scenario 1</button>
+        <button data-tab="s2" class="scn-tab rounded-full px-4 py-2 text-sm font-bold ring-1 transition">Scenario 2</button>
+        <button data-tab="s3" class="scn-tab rounded-full px-4 py-2 text-sm font-bold ring-1 transition">Scenario 3 ✅ Aanbevolen</button>
+      </div>
+
+      <!-- NUL -->
+      <div data-scenario-panel="nul" class="mt-6 rounded-2xl bg-white ring-1 ring-slate-200 shadow-card p-6 lg:p-8">
+        <div class="flex flex-wrap items-center gap-3">
+          <h3 class="text-2xl font-black text-slate-900">Nulsituatie</h3>
+          <span class="rounded-full bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1">Alleen onderhoud volgens MJOP</span>
+        </div>
+        <p class="mt-3 text-sm text-slate-600 max-w-3xl">Alleen regulier onderhoud (kozijnen, dak) uitvoeren, zonder te verduurzamen.</p>
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Gevolgen</div>
+            <ul class="mt-2 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="text-rose-500">●</span>Energielabel blijft <b>C</b></li>
+              <li class="flex gap-2"><span class="text-rose-500">●</span>Wooncomfortklachten blijven bestaan</li>
+              <li class="flex gap-2"><span class="text-rose-500">●</span>Na 2043 een <b>MJOP-tekort van meer dan € 5 miljoen</b></li>
+            </ul>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl bg-rose-50 ring-1 ring-rose-100 p-4">
+              <div class="text-xs font-semibold text-slate-500">Kosten — VvE-bijdrage</div>
+              <div class="mt-1 text-xl font-black text-slate-900">€ 442 <span class="text-sm font-bold text-slate-500">/mnd</span></div>
+              <div class="text-xs text-slate-500">+ € 180/mnd of eenmalig € 37.037 p.p.</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50 ring-1 ring-emerald-100 p-4">
+              <div class="text-xs font-semibold text-slate-500">Indicatieve besparing</div>
+              <div class="mt-1 text-xl font-black text-emerald-700">€ 0 <span class="text-sm font-bold text-slate-500">/mnd</span></div>
+              <div class="text-xs text-slate-500">geen verduurzaming</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 rounded-xl bg-rose-100/60 ring-1 ring-rose-200 p-4 text-sm text-rose-900"><b>Conclusie:</b> niet haalbaar door het structurele MJOP-tekort. Geen subsidies, geen lening.</div>
+      </div>
+
+      <!-- S1 -->
+      <div data-scenario-panel="s1" class="mt-6 rounded-2xl bg-white ring-1 ring-slate-200 shadow-card p-6 lg:p-8">
+        <div class="flex flex-wrap items-center gap-3">
+          <h3 class="text-2xl font-black text-slate-900">Scenario 1 — Basis Aardgasvrij</h3>
+          <span class="rounded-full bg-slate-200 text-slate-700 text-xs font-bold px-3 py-1">Voldoet aan minimale wettelijke eisen</span>
+        </div>
+        <p class="mt-3 text-sm text-slate-600 max-w-3xl">Warmtenetaansluiting + kunststof kozijnen met HR++ glas + dakisolatie (3 maatregelen).</p>
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Resultaat</div>
+            <ul class="mt-2 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="text-amber-500">●</span>Label van C naar <b>B</b></li>
+              <li class="flex gap-2"><span class="text-amber-500">●</span>CO₂-reductie: <b>80.247 kg/jaar</b></li>
+              <li class="flex gap-2"><span class="text-amber-500">●</span>Comfortklachten verbeteren deels</li>
+            </ul>
+            <div class="mt-4 text-xs text-slate-500 space-y-1">
+              <div>Bruto investering: <b>€ 5.609.000</b></div>
+              <div>Subsidies (SVVE): <b>€ 428.000</b></div>
+              <div>Inzet reservefonds: <b>€ 1.000.000</b></div>
+              <div>Lening: <b>€ 4.181.000</b> · Nationaal Warmtefonds · 20 jaar · 4,01%</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl bg-slate-50 ring-1 ring-slate-200 p-4">
+              <div class="text-xs font-semibold text-slate-500">Kosten — VvE-bijdrage</div>
+              <div class="mt-1 text-xl font-black text-slate-900">€ 450 <span class="text-sm font-bold text-slate-500">/mnd</span></div>
+              <div class="text-xs text-slate-500">+ € 188/mnd per appartement</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50 ring-1 ring-emerald-100 p-4">
+              <div class="text-xs font-semibold text-slate-500">Indicatieve besparing</div>
+              <div class="mt-1 text-xl font-black text-emerald-700">± € 23 <span class="text-sm font-bold text-slate-500">/mnd</span></div>
+              <div class="text-[11px] text-slate-500 italic">indicatief, afhankelijk van verbruik</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 rounded-xl bg-amber-50 ring-1 ring-amber-200 p-4 text-sm text-amber-900"><b>Advies:</b> scoort onvoldoende. Hogere maandlasten gaan samen met beperkte subsidie-inzet en slechts een matige labelsprong.</div>
+      </div>
+
+      <!-- S2 -->
+      <div data-scenario-panel="s2" class="mt-6 rounded-2xl bg-white ring-1 ring-slate-200 shadow-card p-6 lg:p-8">
+        <div class="flex flex-wrap items-center gap-3">
+          <h3 class="text-2xl font-black text-slate-900">Scenario 2 — Wooncomfort Optimalisatie</h3>
+          <span class="rounded-full bg-brand-100 text-brand-700 text-xs font-bold px-3 py-1">Verbetert label én comfort</span>
+        </div>
+        <p class="mt-3 text-sm text-slate-600 max-w-3xl">Kunststof kozijnen met HR+++ triple glas + geïsoleerde panelen + dakisolatie + vloerisolatie + CO₂-gestuurd ventilatiesysteem (Systeem C) + warmtenetaansluiting (6 maatregelen).</p>
+        <div class="mt-6 grid md:grid-cols-2 gap-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wide text-slate-500">Resultaat</div>
+            <ul class="mt-2 space-y-2 text-sm text-slate-700">
+              <li class="flex gap-2"><span class="text-emerald-500">●</span>Label van C naar <b>A</b></li>
+              <li class="flex gap-2"><span class="text-emerald-500">●</span>CO₂-reductie: <b>88.656 kg/jaar</b></li>
+              <li class="flex gap-2"><span class="text-emerald-500">●</span>Comfortklachten grotendeels opgelost</li>
+            </ul>
+            <div class="mt-4 text-xs text-slate-500 space-y-1">
+              <div>Bruto investering: <b>€ 6.899.585</b></div>
+              <div>Subsidies (SVVE + ISDE + VHF): <b>€ 1.988.965</b></div>
+              <div>Inzet reservefonds: <b>€ 1.000.000</b></div>
+              <div>Netto lening: <b>€ 3.910.620</b> · 20 jaar · 4,01%</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="rounded-xl bg-slate-50 ring-1 ring-slate-200 p-4">
+              <div class="text-xs font-semibold text-slate-500">Kosten — VvE-bijdrage</div>
+              <div class="mt-1 text-xl font-black text-slate-900">€ 398 <span class="text-sm font-bold text-slate-500">/mnd</span></div>
+              <div class="text-xs text-slate-500">+ € 176/mnd (netto € 136 na MJOP-voordeel € 40)</div>
+            </div>
+            <div class="rounded-xl bg-emerald-50 ring-1 ring-emerald-100 p-4">
+              <div class="text-xs font-semibold text-slate-500">Indicatieve besparing</div>
+              <div class="mt-1 text-xl font-black text-emerald-700">± € 46 <span class="text-sm font-bold text-slate-500">/mnd</span></div>
+              <div class="text-[11px] text-slate-500 italic">indicatief, afhankelijk van verbruik</div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-5 rounded-xl bg-brand-50 ring-1 ring-brand-100 p-4 text-sm text-brand-900"><b>Advies:</b> een goed scenario, maar de looptijd van 20 jaar leidt tot hogere maandlasten dan Scenario 3.</div>
+      </div>
+
+      <!-- S3 -->
+      <div data-scenario-panel="s3" class="mt-6 rounded-2xl bg-gradient-to-br from-brand-50 to-emerald-50 ring-2 ring-brand-400 shadow-lift p-6 lg:p-8 relative">
+        <span class="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-brand-600 text-white text-xs font-black px-3 py-1 shadow-lift">★ HET ADVIES</span>
+        <div class="flex flex-wrap items-center gap-3 mt-2">
+          <h3 class="text-2xl font-black text-slate-900">Scenario 3 — Zeer Energiezuinig Pakket (ZEP)</h3>
+        </div>
+        <p class="mt-3 text-sm text-slate-700 max-w-4xl">Kunststof kozijnen met HR+++ triple glas + geïsoleerde deuren + geïsoleerde kozijnpanelen + buitengevelisolatie + dakisolatie + vloerisolatie boven bergingen + CO₂-gestuurd ventilatiesysteem (Systeem D) + warmtenetaansluiting + luchtdichtheidstest (9 maatregelen).</p>
+        <div class="mt-6 grid lg:grid-cols-2 gap-6">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wide text-brand-700">Resultaat</div>
+            <ul class="mt-2 space-y-2 text-sm text-slate-800">
+              <li class="flex gap-2"><span class="text-emerald-600">●</span>Label van C naar <b>A+</b></li>
+              <li class="flex gap-2"><span class="text-emerald-600">●</span>CO₂-reductie: <b>122.789 kg/jaar</b> (maximale reductie)</li>
+              <li class="flex gap-2"><span class="text-emerald-600">●</span>Alle wooncomfortklachten structureel opgelost</li>
+              <li class="flex gap-2"><span class="text-emerald-600">●</span>Voldoet ruim vóór alle deadlines tot 2040</li>
+            </ul>
+            <div class="mt-4 text-xs text-slate-600 space-y-1">
+              <div>Bruto investering: <b>€ 8.449.385</b></div>
+              <div>Subsidies (SVVE + VHF + ZEP-bonus): <b>€ 3.184.590</b> — tot meer dan € 15.000 per appartement</div>
+              <div>Inzet reservefonds: <b>€ 1.000.000</b> (buffer ± € 400.000 blijft beschikbaar)</div>
+              <div>Netto lening: <b>€ 4.264.795</b> · Nationaal Warmtefonds · <b>30 jaar</b> · 4,05%</div>
+              <div>MJOP-voordeel: <b>€ 590.000</b> aan toekomstige schilderkosten vervalt</div>
+            </div>
+          </div>
+          <div>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="rounded-xl bg-white ring-1 ring-brand-200 p-4">
+                <div class="text-xs font-semibold text-slate-500">Kosten — VvE-bijdrage</div>
+                <div class="mt-1 text-2xl font-black text-slate-900">€ 363 <span class="text-sm font-bold text-slate-500">/mnd</span></div>
+                <div class="text-xs text-slate-500">+ € 151/mnd (netto € 101 na MJOP-voordeel € 50)</div>
+              </div>
+              <div class="rounded-xl bg-white ring-1 ring-emerald-200 p-4">
+                <div class="text-xs font-semibold text-slate-500">Indicatieve besparing</div>
+                <div class="mt-1 text-2xl font-black text-emerald-700">± € 56 <span class="text-sm font-bold text-slate-500">/mnd</span></div>
+                <div class="text-[11px] text-slate-500 italic">indicatief, afhankelijk van verbruik</div>
+              </div>
+            </div>
+            <div class="mt-4 rounded-xl bg-brand-600 text-white p-4">
+              <div class="text-sm font-bold">Waarom dit het advies is</div>
+              <ul class="mt-2 space-y-1.5 text-sm text-brand-50">
+                <li>✓ Laagste totale maandlasten van alle verduurzamingsscenario's</li>
+                <li>✓ Grootste labelsprong: C → A+</li>
+                <li>✓ Maximale inzet van alle beschikbare subsidies</li>
+                <li>✓ Voldoet ruim op tijd aan alle wetgeving (2030 én 2040)</li>
+                <li>✓ Lost álle comfortklachten structureel op</li>
+                <li>✓ Koppeling aan onderhoud 2027–2028 voorkomt dubbele kosten</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- comparison table -->
+    <div class="mt-12 fade-in">
+      <h3 class="text-xl font-extrabold text-slate-900">De vier situaties naast elkaar</h3>
+      <div class="mt-4 overflow-x-auto rounded-2xl ring-1 ring-slate-200 shadow-card">
+        <table class="min-w-full text-sm bg-white">
+          <thead>
+            <tr class="bg-slate-50 text-left text-slate-500">
+              <th class="px-4 py-3 font-semibold"> </th>
+              <th class="px-4 py-3 font-semibold">Nulsituatie</th>
+              <th class="px-4 py-3 font-semibold">Scenario 1</th>
+              <th class="px-4 py-3 font-semibold">Scenario 2</th>
+              <th class="px-4 py-3 font-bold text-brand-700 bg-brand-50">Scenario 3 ✅</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-700">
+            <tr><td class="px-4 py-3 font-semibold text-slate-900">Energielabel</td><td class="px-4 py-3">C</td><td class="px-4 py-3">B</td><td class="px-4 py-3">A</td><td class="px-4 py-3 font-bold bg-brand-50/60">A+</td></tr>
+            <tr><td class="px-4 py-3 font-semibold text-slate-900">CO₂-reductie/jaar</td><td class="px-4 py-3">0</td><td class="px-4 py-3">80.247 kg</td><td class="px-4 py-3">88.656 kg</td><td class="px-4 py-3 font-bold bg-brand-50/60">122.789 kg</td></tr>
+            <tr><td class="px-4 py-3 font-semibold text-slate-900">Subsidies</td><td class="px-4 py-3">€ 0</td><td class="px-4 py-3">€ 428.000</td><td class="px-4 py-3">€ 1.988.965</td><td class="px-4 py-3 font-bold bg-brand-50/60">€ 3.184.590</td></tr>
+            <tr><td class="px-4 py-3 font-semibold text-slate-900">Maandlasten</td><td class="px-4 py-3">€ 442</td><td class="px-4 py-3">€ 450</td><td class="px-4 py-3">€ 398</td><td class="px-4 py-3 font-bold bg-brand-50/60">€ 363</td></tr>
+            <tr><td class="px-4 py-3 font-semibold text-slate-900">Looptijd lening</td><td class="px-4 py-3">—</td><td class="px-4 py-3">20 jaar</td><td class="px-4 py-3">20 jaar</td><td class="px-4 py-3 font-bold bg-brand-50/60">30 jaar</td></tr>
+            <tr><td class="px-4 py-3 font-semibold text-slate-900">VHF-subsidie</td><td class="px-4 py-3">Nee</td><td class="px-4 py-3">Nee</td><td class="px-4 py-3">Ja</td><td class="px-4 py-3 font-bold bg-brand-50/60">Ja</td></tr>
+            <tr><td class="px-4 py-3 font-semibold text-slate-900">Wooncomfort</td><td class="px-4 py-3 text-rose-500">✗ onveranderd</td><td class="px-4 py-3 text-amber-600">△ deels</td><td class="px-4 py-3 text-emerald-600">✓ grotendeels</td><td class="px-4 py-3 font-bold text-emerald-700 bg-brand-50/60">✓✓ volledig</td></tr>
+            <tr><td class="px-4 py-3 font-semibold text-slate-900">Haalbaarheid</td><td class="px-4 py-3 text-rose-500">✗ MJOP-tekort</td><td class="px-4 py-3 text-amber-600">△ minimaal</td><td class="px-4 py-3 text-emerald-600">✓ goed</td><td class="px-4 py-3 font-bold text-emerald-700 bg-brand-50/60">✓✓ optimaal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-3 text-xs text-slate-500 italic">Energiebesparingen zijn indicatieve gemiddelden. De werkelijke besparing is afhankelijk van individueel stookgedrag, woningtype en seizoen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= 6. FINANCIERING, SUBSIDIES & VERVOLGSTAPPEN ============================= -->
+<section id="financiering" class="py-20 lg:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl fade-in">
+      <span class="text-sm font-bold uppercase tracking-wider text-brand-600">Financiering, subsidies &amp; vervolgstappen</span>
+      <h2 class="mt-2 text-3xl sm:text-4xl font-black tracking-tight text-slate-900">Hoe het betaalbaar wordt — en wat het bestuur nu kan doen</h2>
+      <p class="mt-4 text-lg text-slate-600">
+        Het advies leunt op een gezonde financiële basis, een stapeling van subsidies en een lening op maat.
+        Hieronder leest u hoe de financiering werkt en welke concrete stappen er nu gezet moeten worden.
+      </p>
+    </div>
+
+    <!-- 6A financiële situatie -->
+    <div class="mt-10 grid lg:grid-cols-4 gap-4 fade-in">
+      <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-5">
+        <div class="text-xs font-semibold text-slate-500">Reservefonds (31 dec 2024)</div>
+        <div class="mt-1 text-2xl font-black text-slate-900">€ 1.394.491</div>
+      </div>
+      <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-5">
+        <div class="text-xs font-semibold text-slate-500">Totaal beschikbaar</div>
+        <div class="mt-1 text-2xl font-black text-slate-900">€ 1.383.477</div>
+      </div>
+      <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-5">
+        <div class="text-xs font-semibold text-slate-500">Jaarlijkse bijdrage nu</div>
+        <div class="mt-1 text-2xl font-black text-slate-900">± € 175.000</div>
+        <div class="text-xs text-slate-500">MJOP vraagt € 444.852/jaar</div>
+      </div>
+      <div class="rounded-2xl bg-brand-700 text-white p-5">
+        <div class="text-xs font-semibold text-brand-100">Conclusie</div>
+        <div class="mt-1 text-sm font-semibold">Het reservefonds is gezond genoeg om € 1.000.000 in te zetten; de lening is haalbaar.</div>
+      </div>
+    </div>
+
+    <!-- 6B subsidies -->
+    <div class="mt-12 fade-in">
+      <h3 class="text-xl font-extrabold text-slate-900">Beschikbare subsidies (voor Scenario 3)</h3>
+      <div class="mt-5 grid md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-6">
+          <div class="inline-flex items-center rounded-full bg-brand-100 text-brand-700 text-xs font-bold px-3 py-1">Nationaal</div>
+          <h4 class="mt-3 text-lg font-extrabold text-slate-900">SVVE</h4>
+          <p class="text-xs text-slate-500">Subsidie Verduurzaming voor VvE's</p>
+          <ul class="mt-3 space-y-1.5 text-sm text-slate-700">
+            <li class="flex gap-2"><span class="text-brand-600">▸</span>Subsidie per m² isolatie (gevel, dak, vloer, kozijnen)</li>
+            <li class="flex gap-2"><span class="text-brand-600">▸</span>Bonus bij combinatie van 2 of meer maatregelen</li>
+            <li class="flex gap-2"><span class="text-brand-600">▸</span>Aanvraag via RVO</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-6">
+          <div class="inline-flex items-center rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1">Nationaal</div>
+          <h4 class="mt-3 text-lg font-extrabold text-slate-900">ZEP-pakketbonus</h4>
+          <p class="text-xs text-slate-500">Zeer Energiezuinig Pakket</p>
+          <div class="mt-3 text-2xl font-black text-emerald-700">€ 4.000 <span class="text-sm font-bold text-slate-500">/appartement</span></div>
+          <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+            <li class="flex gap-2"><span class="text-emerald-600">▸</span>Voorwaarde: dak-, gevel- en vloerisolatie + CO₂-gestuurde ventilatie</li>
+            <li class="flex gap-2"><span class="text-emerald-600">▸</span>Aanvraag via RVO</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-6">
+          <div class="inline-flex items-center rounded-full bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1">Gemeente Zoetermeer</div>
+          <h4 class="mt-3 text-lg font-extrabold text-slate-900">VHF-regeling</h4>
+          <p class="text-xs text-slate-500">Reeds geselecteerd voor VvE Jagersbos</p>
+          <div class="mt-3 text-2xl font-black text-amber-700">75% <span class="text-sm font-bold text-slate-500">subsidie</span></div>
+          <ul class="mt-2 space-y-1.5 text-sm text-slate-700">
+            <li class="flex gap-2"><span class="text-amber-600">▸</span>Maximaal € 11.159 per appartement</li>
+            <li class="flex gap-2"><span class="text-amber-600">▸</span>Voorwaarde: minimaal 3 maatregelen</li>
+          </ul>
+        </div>
+      </div>
+      <div class="mt-4 rounded-2xl bg-emerald-600 text-white p-5 text-center font-bold">
+        Totaal subsidiepotentieel Scenario 3: tot meer dan € 15.000 per appartement
+      </div>
+    </div>
+
+    <!-- 6C financieringspartner -->
+    <div class="mt-12 grid lg:grid-cols-3 gap-5 fade-in">
+      <div class="lg:col-span-2 rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-6 lg:p-8">
+        <h3 class="text-lg font-extrabold text-slate-900">Financieringspartner: Nationaal Warmtefonds</h3>
+        <p class="text-xs text-slate-500">Energiebespaarlening voor VvE's</p>
+        <ul class="mt-4 grid sm:grid-cols-2 gap-2.5 text-sm text-slate-700">
+          <li class="flex gap-2"><span class="text-brand-600">▸</span><span>Looptijd tot <b>30 jaar</b></span></li>
+          <li class="flex gap-2"><span class="text-brand-600">▸</span><span>Rente 2026: tussen <b>3,66% en 4,33%</b></span></li>
+          <li class="flex gap-2"><span class="text-brand-600">▸</span><span>Huishoudens onder € 60.000 gezamenlijk inkomen: <b>0% rente</b> (VvE-Ledenlening)</span></li>
+          <li class="flex gap-2"><span class="text-rose-500">▸</span><span>Aanvraagproces duurt <b>6 tot 12 maanden</b> → tijdig starten</span></li>
+        </ul>
+      </div>
+      <div class="rounded-2xl bg-slate-100 ring-1 ring-slate-200 p-6 lg:p-8">
+        <h3 class="text-lg font-extrabold text-slate-900">Secundaire optie</h3>
+        <p class="mt-3 text-sm text-slate-700">SVn Stimuleringslening van de gemeente Zoetermeer — mits de regeling openstaat op het moment van aanvraag.</p>
+      </div>
+    </div>
+
+    <!-- 6D roadmap -->
+    <div class="mt-14 fade-in">
+      <h3 class="text-xl font-extrabold text-slate-900">De roadmap: van besluit tot aardgasvrij</h3>
+      <div class="mt-6 relative">
+        <div class="absolute left-4 top-2 bottom-2 w-0.5 tl-line lg:hidden"></div>
+        <div class="grid gap-4 lg:grid-cols-5">
+          <div class="relative pl-12 lg:pl-0">
+            <span class="lg:hidden absolute left-2.5 top-1.5 h-3 w-3 rounded-full bg-brand-600 ring-4 ring-brand-100"></span>
+            <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-5 h-full">
+              <div class="text-lg font-black text-brand-700">2026</div>
+              <div class="text-sm font-bold text-slate-900">Voorbereiding &amp; besluitvorming</div>
+              <ul class="mt-2 space-y-1 text-xs text-slate-600">
+                <li>• Subsidieaanvragen opstarten (SVVE, ZEP, VHF)</li>
+                <li>• Lening aanvragen Warmtefonds (6–12 mnd!)</li>
+                <li>• Besluit via ALV (gekwalificeerde meerderheid)</li>
+                <li>• Ecologisch onderzoek (flora &amp; fauna)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="relative pl-12 lg:pl-0">
+            <span class="lg:hidden absolute left-2.5 top-1.5 h-3 w-3 rounded-full bg-brand-600 ring-4 ring-brand-100"></span>
+            <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-5 h-full">
+              <div class="text-lg font-black text-brand-700">2027</div>
+              <div class="text-sm font-bold text-slate-900">Dak &amp; kozijnen</div>
+              <ul class="mt-2 space-y-1 text-xs text-slate-600">
+                <li>• Dakrenovatie + dakisolatie (MJOP € 216.784)</li>
+                <li>• Kozijnen: hout → kunststof HR+++ triple</li>
+                <li>• Vloerisolatie boven bergingen</li>
+                <li>• Geïsoleerde panelen + buitendeuren</li>
+                <li>• Luchtdichtheidstest</li>
+              </ul>
+            </div>
+          </div>
+          <div class="relative pl-12 lg:pl-0">
+            <span class="lg:hidden absolute left-2.5 top-1.5 h-3 w-3 rounded-full bg-brand-600 ring-4 ring-brand-100"></span>
+            <div class="rounded-2xl bg-white shadow-card ring-1 ring-slate-200 p-5 h-full">
+              <div class="text-lg font-black text-brand-700">2028</div>
+              <div class="text-sm font-bold text-slate-900">Installaties &amp; gevel</div>
+              <ul class="mt-2 space-y-1 text-xs text-slate-600">
+                <li>• Buitengevelisolatie aanbrengen</li>
+                <li>• CO₂-gestuurd ventilatiesysteem (D)</li>
+                <li>• Aansluiting warmtenet</li>
+              </ul>
+            </div>
+          </div>
+          <div class="relative pl-12 lg:pl-0">
+            <span class="lg:hidden absolute left-2.5 top-1.5 h-3 w-3 rounded-full bg-amber-500 ring-4 ring-amber-100"></span>
+            <div class="rounded-2xl bg-amber-50 shadow-card ring-1 ring-amber-200 p-5 h-full">
+              <div class="text-lg font-black text-amber-700">2030</div>
+              <div class="text-sm font-bold text-slate-900">Wettelijke label-deadline</div>
+              <ul class="mt-2 space-y-1 text-xs text-slate-700">
+                <li>✓ Labels E, F en G weggewerkt</li>
+                <li>✓ Complex op label A+</li>
+                <li>✓ Voldoet aan eis gemeente Zoetermeer</li>
+              </ul>
+            </div>
+          </div>
+          <div class="relative pl-12 lg:pl-0">
+            <span class="lg:hidden absolute left-2.5 top-1.5 h-3 w-3 rounded-full bg-rose-500 ring-4 ring-rose-100"></span>
+            <div class="rounded-2xl bg-rose-50 shadow-card ring-1 ring-rose-200 p-5 h-full">
+              <div class="text-lg font-black text-rose-700">2040</div>
+              <div class="text-sm font-bold text-slate-900">Aardgasvrij-deadline</div>
+              <ul class="mt-2 space-y-1 text-xs text-slate-700">
+                <li>✓ Wijk Meerzicht aardgasvrij</li>
+                <li>✓ VvE Jagersbos voldoet ruim op tijd</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6E vervolgstappen -->
+    <div class="mt-14 fade-in">
+      <h3 class="text-xl font-extrabold text-slate-900">Directe vervolgstappen voor het bestuur</h3>
+      <p class="mt-2 text-sm text-slate-600">Klik op een stap voor de toelichting.</p>
+      <div id="checklist" class="mt-5 grid gap-3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= FOOTER ============================= -->
+<footer class="bg-brand-900 text-brand-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="grid place-items-center h-9 w-9 rounded-xl bg-brand-600 text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+          <div class="leading-tight">
+            <div class="text-white font-extrabold">VvE Jagersbos</div>
+            <div class="text-xs text-brand-200">Implementatieplan verduurzaming</div>
+          </div>
+        </div>
+        <p class="mt-4 text-sm">Jagersbos 3–137, wijk Meerzicht, Zoetermeer · 135 appartementen · bouwjaar 1972.</p>
+      </div>
+      <div>
+        <div class="text-white font-bold text-sm">Inhoud</div>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#situatie" class="hover:text-white">Huidige situatie</a></li>
+          <li><a href="#wetgeving" class="hover:text-white">Wettelijke verplichtingen</a></li>
+          <li><a href="#maatregelen" class="hover:text-white">De maatregelen</a></li>
+          <li><a href="#advies" class="hover:text-white">Scenario's &amp; advies</a></li>
+          <li><a href="#financiering" class="hover:text-white">Financiering &amp; vervolgstappen</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-bold text-sm">Begeleiding</div>
+        <p class="mt-3 text-sm">De Goede Woning / PKW begeleidt de VvE bij het uitvoeringsproces. Vragen over dit plan? Neem contact op via het VvE-bestuur of de beheerder.</p>
+      </div>
+    </div>
+    <div class="mt-10 pt-6 border-t border-white/10 text-xs text-brand-300">
+      Dit adviesproduct is zelfstandig leesbaar en gebaseerd op de onderliggende bouwkundige, energetische, financiële, juridische en scenario-analyses. Genoemde besparingen zijn indicatief. · Afstudeerberoepsproduct Vastgoed &amp; Makelaardij, Hogeschool Rotterdam — 2026.
+    </div>
+  </div>
+</footer>
+
+</main>
+
+<a href="#top" id="toTop" class="fixed bottom-6 right-6 z-40 hidden grid place-items-center h-11 w-11 rounded-full bg-brand-600 text-white shadow-lift hover:bg-brand-700 transition" aria-label="Naar boven">
+  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</a>
+
+<script>
+/* ---------- data: maatregelen ---------- */
+const MEASURES = [
+  {n:1, naam:'Kunststof kozijnen met HR+++ triple glas', co2:'45.412 kg', comfort:'Lost tocht en koudeval op', mjop:'Uitgestelde kozijnpost 2023 (€ 1.683.986); vervangt schilderwerk 2030–2031 en 2044 (samen circa € 590.000)',
+   toelichting:'Kozijnvervanging heeft de hoogste prioriteit. Uit de efficiëntieberekeningen blijkt dat deze maatregel met circa 45.412 kg de grootste energetische impact van alle schilmaatregelen heeft. Het thema komt ook het sterkst terug in de interviews en de benchmark: bewoners ervaren structurele kou- en tochtklachten vanuit de ramen, en de voorgevel bestaat voor een groot deel uit glas — dit vergroot het warmteverlies en de stookkosten. Daarnaast stond in het MJOP al bijna € 1,7 miljoen gereserveerd voor groot onderhoud aan kozijnen en ramen in 2023 (niet uitgevoerd), plus circa € 290.000 schilderwerk in 2030–2031 en ruim € 300.000 in 2044 — samen bijna € 2 miljoen gepland onderhoud dat nu kan worden omgezet in een duurzame investering. Kunststof kozijnen zijn onderhoudsarm, waardoor toekomstige schilderkosten vervallen. De maatregel valt onder het ZEP-pakket en geeft daarmee recht op de VHF-regeling van de gemeente Zoetermeer (subsidie tot ruim € 11.159 per appartement).'},
+  {n:2, naam:'Dakisolatie (Rc naar 6,5)', co2:'7.247 kg', comfort:'Minder warmteverlies via het dak', mjop:'Koppelen aan dakrenovatie 2027 (€ 216.784)',
+   toelichting:'Dakisolatie heeft de tweede prioriteit. Het dak is sinds de bouw in 1972 niet structureel geïsoleerd en heeft een Rc-waarde van slechts 0,8 — ver onder de ZEP-eis van 6,5 m²K/W. Bewoners op de bovenste verdiepingen merken het warmteverlies via het dak direct. In 2027 staat groot onderhoud aan het dak gepland met een budget van circa € 216.000: hét logische moment om isolatie mee te nemen, zodat geen dubbele kosten ontstaan. De CO₂-reductie van circa 7.247 kg is relatief beperkt ten opzichte van andere maatregelen, maar dakisolatie is noodzakelijk voor de vereiste labelsprong en voorkomt dat het dak na de overlaag opnieuw moet worden opengebroken.'},
+  {n:3, naam:'Vloerisolatie boven bergingen (Rc naar 4)', co2:'12.211 kg', comfort:'Elimineert koude voeten', mjop:'Geraamde kosten circa € 231.000; geen directe MJOP-koppeling',
+   toelichting:'Vloerisolatie staat op de derde plaats. De vloer boven de bergingen is momenteel volledig ongeïsoleerd met een Rc-waarde van 0,15. Dit heeft directe invloed op het wooncomfort: uit de interviews blijkt dat koude voeten de meest genoemde comfortklacht is. De maatregel heeft weinig effect op de energierekening (circa 12.211 kg CO₂), maar bewoners merken het comfort direct doordat de vloertemperatuur met enkele graden stijgt. De kosten worden geraamd op circa € 231.000. Met een beoogde Rc-waarde van minimaal 4 voldoet de maatregel aan de ZEP-eisen en geeft zij recht op subsidie.'},
+  {n:4, naam:'Buitengevelisolatie (Rc naar 5,0)', co2:'20.393 kg', comfort:'Minder koud aanvoelende muren', mjop:'Investering circa € 987.700; vereist voor VHF-subsidie',
+   toelichting:'Gevelisolatie heeft de vierde prioriteit. De huidige gevelisolatie bedraagt slechts 4 cm, wat overeenkomt met een Rc-waarde van circa 0,8. Dit veroorzaakt warmteverlies en draagt bij aan tochtklachten en een lage binnentemperatuur. De CO₂-reductie van circa 20.393 kg is relatief hoog. De geraamde investering voor buitengevelisolatie bedraagt circa € 987.700. Hoewel de koppeling met het MJOP minder sterk is dan bij kozijnen en dak, is gevelisolatie noodzakelijk om aan de ZEP-eis van Rc 5,0 te voldoen en daarmee in aanmerking te komen voor de VHF-subsidie.'},
+  {n:5, naam:'Warmtepomp of warmtenetaansluiting', co2:'34.735 kg', comfort:'Stabielere, aardgasvrije warmtelevering', mjop:'Koppelen aan vervanging cv-ketels 2031 (budget € 77.000)',
+   toelichting:'De overstap naar een warmtepomp of aansluiting op een warmtenet staat op de vijfde plaats. Deze maatregel heeft een strategisch karakter en is noodzakelijk voor de aardgasvrije situatie in 2040, zoals vastgesteld door de gemeente Zoetermeer. De vervanging van de HR-ketels staat gepland in 2031 met een budget van circa € 77.000 — dit moment is bepalend voor de keuze tussen een individuele warmtepomp of een collectieve warmtenetaansluiting. De CO₂-reductie hangt af van de gekozen oplossing, maar kan structureel hoog zijn doordat het gasverbruik volledig wordt vervangen. De maatregel komt ná de schilverbeteringen, omdat de warmtevraag eerst moet worden verlaagd om de benodigde capaciteit en kosten te beperken.'},
+  {n:6, naam:'Geïsoleerde kozijnpanelen', co2:'4.188 kg', comfort:'Minder koudebruggen', mjop:'Samen met de kozijnen uitvoeren',
+   toelichting:'De huidige gevelpanelen bevatten op meerdere plekken enkel glas en zijn slecht geïsoleerd. Dit zorgt voor extra warmteverlies en koudebruggen. De CO₂-reductie is met circa 4.188 kg beperkt, maar de maatregel is sterk gekoppeld aan de kozijnvervanging en wordt bij voorkeur gelijktijdig uitgevoerd.'},
+  {n:7, naam:'Warmtepompboiler (individueel)', co2:'45.439 kg', comfort:'Lagere energierekening, geen invloed op binnenklimaat', mjop:'Vervangt de elektrische boilers; investering circa € 270.000 (individueel)',
+   toelichting:'De warmtepompboiler vervangt de huidige elektrische boilers, die veel energie verbruiken en verantwoordelijk zijn voor een groot deel van het private elektriciteitsverbruik. Vervanging levert met circa 45.439 kg de grootste absolute CO₂-reductie van alle maatregelen op. De investering bedraagt circa € 270.000 en valt volledig op individueel woningniveau. De maatregel verlaagt direct de energierekening van bewoners en is relatief eenvoudig uitvoerbaar zonder ingrijpende bouwkundige aanpassingen. Zij heeft echter pas maximaal effect wanneer de gebouwschil goed geïsoleerd is — vandaar de plaatsing ná de schilmaatregelen.'},
+  {n:8, naam:'CO₂-gestuurd ventilatiesysteem (Systeem C of D)', co2:'19.598 kg', comfort:'Frissere lucht, minder schimmelrisico', mjop:'Verplicht na kierdichting; investering circa € 405.000',
+   toelichting:'Ventilatie is een knelpunt binnen het complex. Bewoners ventileren te weinig uit angst voor warmteverlies, wat kan leiden tot vocht- en schimmelproblematiek. Het huidige systeem met valramen zorgt voor ongecontroleerde luchtstromen en koudeval. Een CO₂-gestuurd ventilatiesysteem of balansventilatie zorgt voor een gezonder binnenklimaat zonder dat bewoners zelf hoeven in te grijpen. De CO₂-reductie bedraagt circa 19.598 kg en de investering circa € 405.000. CO₂-gestuurde ventilatie is bovendien verplicht vanuit het ZEP-pakket en daarmee noodzakelijk voor de subsidieaanvraag.'},
+  {n:9, naam:'Geïsoleerde buitendeuren', co2:'6.888 kg', comfort:'Minder tocht bij de entree', mjop:'Schilderwerk deuren 2026; vervangingspost 2050; afdichting meenemen bij de kozijnen',
+   toelichting:'Deuren zijn een relatief kleine maar merkbare bron van warmteverlies en tocht. De CO₂-reductie bedraagt circa 6.888 kg en de investering circa € 189.000. In het MJOP staat voor 2026 al schilderwerk aan deurkozijnen en deurvlakken gepland — een logisch moment om tegelijk te investeren in betere afdichting. De grote vervangingspost staat gepland voor 2050, maar het is raadzaam dichtingsmaatregelen eerder mee te nemen bij de kozijnvervanging.'},
+  {n:10, naam:'Zonnepanelen (180 stuks op dak)', co2:'35.323 kg', comfort:'Lagere collectieve energiekosten', mjop:'Investering circa € 90.000; geen MJOP-koppeling',
+   toelichting:'Op het dak is ruimte voor circa 180 zonnepanelen, goed voor een CO₂-reductie van circa 35.323 kg. De investering bedraagt circa € 90.000. Zonnepanelen verlagen de collectieve energiekosten van de VvE en maken het complex minder afhankelijk van het net. De maatregel wordt ná de schilmaatregelen geprioriteerd, omdat de opbrengst groter is naarmate het complex beter geïsoleerd is en het totale energieverbruik daalt.'},
+];
+
+const mList = document.getElementById('measureList');
+MEASURES.forEach((m,i)=>{
+  const el = document.createElement('div');
+  el.className = 'rounded-2xl bg-white shadow-card ring-1 ring-slate-200 overflow-hidden';
+  el.innerHTML = `
+    <button class="acc-trigger w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-slate-50 transition">
+      <span class="grid place-items-center h-9 w-9 shrink-0 rounded-lg bg-brand-600 text-white text-sm font-black">${m.n}</span>
+      <span class="flex-1 min-w-0">
+        <span class="block font-bold text-slate-900">${m.naam}</span>
+        <span class="block text-xs text-slate-500 mt-0.5">${m.comfort}</span>
+      </span>
+      <span class="hidden sm:inline-flex flex-col items-end">
+        <span class="text-xs text-slate-400">CO₂-besparing/jaar</span>
+        <span class="font-extrabold text-brand-700">${m.co2}</span>
+      </span>
+      <svg class="acc-chevron h-5 w-5 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel"><div class="px-5 pb-5 pt-0">
+      <p class="text-sm leading-relaxed text-slate-700 border-l-2 border-brand-200 pl-4">${m.toelichting}</p>
+      <div class="mt-4 grid sm:grid-cols-3 gap-4 text-sm">
+        <div class="rounded-xl bg-brand-50 p-3"><div class="text-xs font-semibold text-slate-500">CO₂-besparing / jaar</div><div class="font-extrabold text-brand-700">${m.co2}</div></div>
+        <div class="rounded-xl bg-slate-50 p-3"><div class="text-xs font-semibold text-slate-500">Wooncomforteffect</div><div class="text-slate-700">${m.comfort}</div></div>
+        <div class="rounded-xl bg-slate-50 p-3"><div class="text-xs font-semibold text-slate-500">MJOP-koppeling</div><div class="text-slate-700">${m.mjop}</div></div>
+      </div>
+    </div></div>`;
+  mList.appendChild(el);
+});
+
+/* ---------- data: checklist ---------- */
+const STEPS = [
+  {t:'Stel een projectcommissie in vanuit de VvE', d:'Een vaste groep die het traject trekt, knopen doorhakt en de communicatie naar bewoners verzorgt.'},
+  {t:'Vraag een energieadvies op maat aan', d:'Een maatwerkadvies via een gecertificeerde adviseur bevestigt de aannames en maakt de subsidieaanvragen rond.'},
+  {t:'Start de subsidieaanvragen (SVVE en VHF)', d:'Dien in 2026 in via RVO en de gemeente Zoetermeer — de VHF-selectie ligt al klaar.'},
+  {t:'Vraag de lening aan bij het Nationaal Warmtefonds', d:'Minimaal 6 maanden vóór uitvoering; het aanvraagproces duurt 6 tot 12 maanden.'},
+  {t:'Laat een ecologisch onderzoek uitvoeren', d:'Flora- en faunaonderzoek is wettelijk verplicht bij gevel- en dakwerk. Plan het ruim op tijd in.'},
+  {t:'Organiseer een ALV voor de besluitvorming', d:'Besluit over Scenario 3 met een gekwalificeerde meerderheid van de eigenaren.'},
+  {t:'Vraag offertes op bij aannemers', d:'Voor kozijnen, dakisolatie en gevelisolatie — zodat de begroting kan worden aangescherpt.'},
+];
+const cl = document.getElementById('checklist');
+STEPS.forEach((s,i)=>{
+  const el = document.createElement('div');
+  el.className='rounded-2xl bg-white shadow-card ring-1 ring-slate-200 overflow-hidden';
+  el.innerHTML=`
+    <button class="acc-trigger w-full flex items-center gap-4 px-5 py-4 text-left hover:bg-slate-50 transition">
+      <span class="grid place-items-center h-9 w-9 shrink-0 rounded-full bg-emerald-100 text-emerald-700 text-sm font-black">${i+1}</span>
+      <span class="flex-1 font-bold text-slate-900">${s.t}</span>
+      <svg class="acc-chevron h-5 w-5 text-slate-400 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="acc-panel"><div class="px-5 pb-5 pl-[4.5rem] text-sm text-slate-600">${s.d}</div></div>`;
+  cl.appendChild(el);
+});
+
+/* ---------- accordion ---------- */
+document.addEventListener('click',e=>{
+  const t = e.target.closest('.acc-trigger');
+  if(!t) return;
+  const panel = t.nextElementSibling;
+  const chev = t.querySelector('.acc-chevron');
+  const open = panel.classList.toggle('open');
+  if(chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+});
+
+/* ---------- scenario tabs ---------- */
+const tabs = document.querySelectorAll('.scn-tab');
+const panels = document.querySelectorAll('[data-scenario-panel]');
+function setTab(key){
+  tabs.forEach(b=>{
+    const on = b.dataset.tab===key;
+    b.classList.toggle('bg-brand-600', on);
+    b.classList.toggle('text-white', on);
+    b.classList.toggle('ring-brand-600', on);
+    b.classList.toggle('bg-white', !on);
+    b.classList.toggle('text-slate-600', !on);
+    b.classList.toggle('ring-slate-300', !on);
+  });
+  panels.forEach(p=>p.classList.toggle('active', p.dataset.scenarioPanel===key));
+}
+tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+setTab('s3'); // Scenario 3 standaard actief
+
+/* ---------- mobile menu ---------- */
+const menuBtn=document.getElementById('menuBtn'), mobileMenu=document.getElementById('mobileMenu');
+menuBtn.addEventListener('click',()=>mobileMenu.classList.toggle('hidden'));
+document.querySelectorAll('[data-mclose]').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.add('hidden')));
+
+/* ---------- scrollspy + fade-in + toTop ---------- */
+const sections=['home','situatie','wetgeving','maatregelen','advies','financiering'];
+const navLinks=document.querySelectorAll('[data-nav]');
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    navLinks.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id));
+  }});
+},{rootMargin:'-45% 0px -50% 0px'});
+sections.forEach(id=>{const s=document.getElementById(id); if(s) spy.observe(s);});
+
+const fade=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); fade.unobserve(e.target);} });
+},{threshold:.12});
+document.querySelectorAll('.fade-in').forEach(el=>fade.observe(el));
+
+const toTop=document.getElementById('toTop');
+window.addEventListener('scroll',()=>{ toTop.classList.toggle('hidden', window.scrollY<600); });
+</script>
+</body>
+</html>
